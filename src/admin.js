@@ -425,7 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const waText = encodeURIComponent(
         `Hello ${item.patient_name || 'Patient'}, regarding your physiotherapy appointment at Accurate Healthcare (Ref: ${item.booking_ref || ''}):\n\n` +
         `Your consultation for ${item.condition || 'Physiotherapy'} (${isHome ? 'Home Physio' : 'NH-24 Mehrauli Clinic'}) is confirmed with Dr. Manish Gupta & Dr. Vandana Choudhary.\n\n` +
-        `Location: Shop-1, Mehrauli Underpass, Near Vikranta Grand Farm House, NH-24, Mehrauli, Ghaziabad, UP\n` +
+        `Location: Shop No.1, Next to Landcraft Society, Near SK Vikrant Farm House, NH-24, Mehrauli, Ghaziabad\n` +
         `Google Maps: https://maps.app.goo.gl/MJFeaR4iK6EfgqxN7\n` +
         `Clinic Phone: +91 99998 71475 / 76690 32764`
       );
