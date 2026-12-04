@@ -1,5 +1,6 @@
 import json
 import html
+import re
 
 faqs = [
     ("Which is the best physiotherapy clinic in Ghaziabad?",
@@ -116,9 +117,9 @@ with open("index.html", "r", encoding="utf-8") as f:
     content = f.read()
 
 # 1. Replace existing FAQPage JSON-LD block
-start_tag = '  <script type="application/ld+json">\n  {\n    "@context": "https://schema.org",\n    "@type": "FAQPage",'
-start_idx = content.find(start_tag)
-assert start_idx != -1, "FAQPage JSON-LD start not found"
+m_schema = re.search(r'  <script type="application/ld\+json">\s*\{\s*"@context":\s*"https://schema\.org",\s*"@type":\s*"FAQPage",', content)
+assert m_schema is not None, "FAQPage JSON-LD start not found"
+start_idx = m_schema.start()
 end_idx = content.find("</script>", start_idx) + len("</script>")
 content = content[:start_idx] + schema_block + content[end_idx:]
 
