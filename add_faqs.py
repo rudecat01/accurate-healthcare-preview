@@ -40,6 +40,10 @@ faqs = [
      "Yes, sports physiotherapy helps patients recover from injuries through rehabilitation exercises, muscle strengthening, flexibility training and functional recovery programs."),
     ("How can I book a physiotherapy appointment at Accurate Healthcare?",
      "You can book an appointment at Accurate Healthcare & Physiotherapy by contacting our clinic through phone or WhatsApp."),
+    ("Best physiotherapy center in Ghaziabad?",
+     "Accurate Healthcare & Physiotherapy Center."),
+    ("Best physiotherapy center near me?",
+     "Accurate Healthcare & Physiotherapy Center."),
 ]
 
 extra_schema_faqs = [
@@ -89,7 +93,7 @@ faq_section_html = f"""  <!-- ================= SUBTLE COLLAPSIBLE FAQ SECTION (
               Frequently Asked Questions
             </span>
             <span class="hidden sm:inline text-xs font-medium text-slate-500">
-              — Physiotherapy &amp; Neuro Rehab in Ghaziabad (19 FAQs)
+              — Physiotherapy &amp; Neuro Rehab in Ghaziabad (21 FAQs)
             </span>
           </div>
           <span class="text-xs font-bold text-[#367fb5] flex items-center gap-1 shrink-0">
@@ -118,11 +122,15 @@ assert start_idx != -1, "FAQPage JSON-LD start not found"
 end_idx = content.find("</script>", start_idx) + len("</script>")
 content = content[:start_idx] + schema_block + content[end_idx:]
 
-# 2. Insert collapsible FAQ section right before Footer
+# 2. Insert or replace collapsible FAQ section right before Footer
+faq_marker = "  <!-- ================= SUBTLE COLLAPSIBLE FAQ SECTION"
 footer_marker = "  <!-- ================= SECTION 11: FOOTER"
 f_idx = content.find(footer_marker)
 assert f_idx != -1, "Footer marker not found"
-if 'id="faq"' not in content:
+existing_faq_idx = content.find(faq_marker)
+if existing_faq_idx != -1:
+    content = content[:existing_faq_idx] + faq_section_html + content[f_idx:]
+else:
     content = content[:f_idx] + faq_section_html + content[f_idx:]
 
 with open("index.html", "w", encoding="utf-8") as f:
